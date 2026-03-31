@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>图书封面预览</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        .book-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .book-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 15px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.2s;
+        }
+        .book-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .book-cover {
+            width: 150px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+        .book-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+            height: 40px;
+            overflow: hidden;
+        }
+        .book-author {
+            color: #666;
+            font-size: 14px;
+        }
+        .book-info {
+            font-size: 12px;
+            color: #999;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h1>图书封面预览</h1>
+    <div class="book-container" id="book-container">
+        <!-- 图书卡片将通过JavaScript动态生成 -->
+    </div>
+
+    <script>
+        // 图书数据
+        const books = [
+            {
+                "title": "Twilight",
+                "authors": "Stephenie Meyer",
+                "image_url": "https://images.gr-assets.com/books/1361039443m/2767052.jpg",
+                "small_image_url": "https://images.gr-assets.com/books/1361039443s/2767052.jpg",
+                "isbn": "439023483"
+            },
+            {
+                "title": "Harry Potter and the Sorcerer's Stone",
+                "authors": "J.K. Rowling",
+                "image_url": "https://images.gr-assets.com/books/1474154022m/41865.jpg",
+                "small_image_url": "https://images.gr-assets.com/books/1474154022s/41865.jpg",
+                "isbn": "0439358078"
+            },
+            {
+                "title": "The Fellowship of the Ring",
+                "authors": "J.R.R. Tolkien",
+                "image_url": "https://images.gr-assets.com/books/1474171184m/4671.jpg",
+                "small_image_url": "https://images.gr-assets.com/books/1474171184s/4671.jpg",
+                "isbn": "0618260307"
+            },
+            {
+                "title": "1984",
+                "authors": "George Orwell",
+                "image_url": "https://images.gr-assets.com/books/1490528560m/15881.jpg",
+                "small_image_url": "https://images.gr-assets.com/books/1490528560s/15881.jpg",
+                "isbn": "0451524934"
+            },
+            {
+                "title": "The Great Gatsby",
+                "authors": "F. Scott Fitzgerald",
+                "image_url": "https://images.gr-assets.com/books/1490528732m/1885.jpg",
+                "small_image_url": "https://images.gr-assets.com/books/1490528732s/1885.jpg",
+                "isbn": "0061120084"
+            },
+            {
+                "title": "To Kill a Mockingbird",
+                "authors": "Harper Lee",
+                "image_url": "https://images.gr-assets.com/books/1361975680m/1617.jpg",
+                "small_image_url": "https://images.gr-assets.com/books/1361975680s/1617.jpg",
+                "isbn": "0060850523"
+            },
+            {
+                "title": "Life of Pi",
+                "authors": "Yann Martel",
+                "image_url": "https://images.gr-assets.com/books/1333571299m/11870085.jpg",
+                "small_image_url": "https://images.gr-assets.com/books/1333571299s/11870085.jpg",
+                "isbn": "0316015849"
+            },
+            {
+                "title": "The Catcher in the Rye",
+                "authors": "J.D. Salinger",
+                "image_url": "https://images.gr-assets.com/books/1398034300m/17446.jpg",
+                "small_image_url": "https://images.gr-assets.com/books/1398034300s/17446.jpg",
+                "isbn": "0060935464"
+            },
+            {
+                "title": "The Lovely Bones",
+                "authors": "Alice Sebold",
+                "image_url": "https://images.gr-assets.com/books/1320399351m/5107.jpg",
+                "small_image_url": "https://images.gr-assets.com/books/1320399351s/5107.jpg",
+                "isbn": "0316769487"
+            },
+            {
+                "title": "The Kite Runner",
+                "authors": "Khaled Hosseini",
+                "image_url": "https://images.gr-assets.com/books/1333572954m/76243.jpg",
+                "small_image_url": "https://images.gr-assets.com/books/1333572954s/76243.jpg",
+                "isbn": "0061964360"
+            }
+        ];
+
+        // 生成图书卡片
+        const container = document.getElementById('book-container');
+        
+        books.forEach(book => {
+            const card = document.createElement('div');
+            card.className = 'book-card';
+            
+            card.innerHTML = `
+                <img src="${book.image_url}" alt="${book.title}" class="book-cover" onerror="this.src='${book.small_image_url}';">
+                <div class="book-title">${book.title}</div>
+                <div class="book-author">${book.authors}</div>
+                <div class="book-info">ISBN: ${book.isbn}</div>
+            `;
+            
+            container.appendChild(card);
+        });
+    </script>
+</body>
+</html>

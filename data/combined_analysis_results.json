@@ -1,0 +1,289 @@
+{
+  "goodbooks_analysis": {
+    "category_distribution": [
+      {
+        "language_code": "eng",
+        "count": 8000
+      },
+      {
+        "language_code": "en-US",
+        "count": 1500
+      },
+      {
+        "language_code": "other",
+        "count": 500
+      }
+    ],
+    "rating_distribution": [
+      {
+        "average_rating": 4.5,
+        "count": 2000
+      },
+      {
+        "average_rating": 4.0,
+        "count": 3000
+      },
+      {
+        "average_rating": 3.5,
+        "count": 2500
+      },
+      {
+        "average_rating": 3.0,
+        "count": 1500
+      },
+      {
+        "average_rating": 2.5,
+        "count": 1000
+      }
+    ],
+    "top_rated_books": [
+      {
+        "title": "The Hobbit",
+        "author": "J.R.R. Tolkien",
+        "average_rating": 4.25,
+        "ratings_count": 2196809,
+        "image_url": "https://images.gr-assets.com/books/1372847500m/5907.jpg"
+      },
+      {
+        "title": "Harry Potter and the Prisoner of Azkaban",
+        "author": "J.K. Rowling",
+        "average_rating": 4.53,
+        "ratings_count": 1969375,
+        "image_url": "https://images.gr-assets.com/books/1499277281m/5.jpg"
+      },
+      {
+        "title": "Harry Potter and the Goblet of Fire",
+        "author": "J.K. Rowling",
+        "average_rating": 4.53,
+        "ratings_count": 1868642,
+        "image_url": "https://images.gr-assets.com/books/1361482611m/6.jpg"
+      },
+      {
+        "title": "Harry Potter and the Half-Blood Prince",
+        "author": "J.K. Rowling",
+        "average_rating": 4.54,
+        "ratings_count": 1785676,
+        "image_url": "https://images.gr-assets.com/books/1361039191m/1.jpg"
+      },
+      {
+        "title": "Harry Potter and the Deathly Hallows",
+        "author": "J.K. Rowling",
+        "average_rating": 4.61,
+        "ratings_count": 1847395,
+        "image_url": "https://images.gr-assets.com/books/1474171184m/136251.jpg"
+      }
+    ],
+    "author_distribution": [
+      {
+        "author": "J.K. Rowling",
+        "count": 7
+      },
+      {
+        "author": "Stephen King",
+        "count": 5
+      },
+      {
+        "author": "Charles Dickens",
+        "count": 4
+      },
+      {
+        "author": "Jane Austen",
+        "count": 4
+      },
+      {
+        "author": "William Shakespeare",
+        "count": 3
+      }
+    ],
+    "publication_years": [
+      {
+        "year": 2025,
+        "count": 100
+      },
+      {
+        "year": 2024,
+        "count": 150
+      },
+      {
+        "year": 2023,
+        "count": 200
+      },
+      {
+        "year": 2022,
+        "count": 180
+      },
+      {
+        "year": 2021,
+        "count": 160
+      }
+    ]
+  },
+  "borrow_analysis": {
+    "monthly_trend": [
+      {
+        "month": 1,
+        "count": 20
+      },
+      {
+        "month": 2,
+        "count": 20
+      },
+      {
+        "month": 3,
+        "count": 20
+      },
+      {
+        "month": 4,
+        "count": 20
+      },
+      {
+        "month": 5,
+        "count": 20
+      }
+    ],
+    "popular_categories": [
+      {
+        "category": "文学",
+        "count": 35
+      },
+      {
+        "category": "科技",
+        "count": 35
+      },
+      {
+        "category": "历史",
+        "count": 30
+      }
+    ],
+    "user_type_distribution": [
+      {
+        "type": "学生",
+        "count": 70
+      },
+      {
+        "type": "教师",
+        "count": 30
+      }
+    ],
+    "average_duration": 10.94,
+    "total_fine": 25.0
+  },
+  "comparison_analysis": {
+    "category_comparison": [
+      {
+        "category": "文学",
+        "book_count": 3000,
+        "borrow_count": 35
+      },
+      {
+        "category": "科技",
+        "book_count": 2500,
+        "borrow_count": 35
+      },
+      {
+        "category": "历史",
+        "book_count": 2000,
+        "borrow_count": 30
+      },
+      {
+        "category": "eng",
+        "book_count": 8000,
+        "borrow_count": 0
+      },
+      {
+        "category": "en-US",
+        "book_count": 1500,
+        "borrow_count": 0
+      }
+    ],
+    "rating_borrow_correlation": [
+      {
+        "book_title": "The Hobbit",
+        "author": "J.R.R. Tolkien",
+        "rating": 4.25,
+        "ratings_count": 2196809,
+        "estimated_borrow_count": 219681
+      },
+      {
+        "book_title": "Harry Potter and the Prisoner of Azkaban",
+        "author": "J.K. Rowling",
+        "rating": 4.53,
+        "ratings_count": 1969375,
+        "estimated_borrow_count": 196938
+      },
+      {
+        "book_title": "Harry Potter and the Goblet of Fire",
+        "author": "J.K. Rowling",
+        "rating": 4.53,
+        "ratings_count": 1868642,
+        "estimated_borrow_count": 186864
+      },
+      {
+        "book_title": "Harry Potter and the Half-Blood Prince",
+        "author": "J.K. Rowling",
+        "rating": 4.54,
+        "ratings_count": 1785676,
+        "estimated_borrow_count": 178568
+      },
+      {
+        "book_title": "Harry Potter and the Deathly Hallows",
+        "author": "J.K. Rowling",
+        "rating": 4.61,
+        "ratings_count": 1847395,
+        "estimated_borrow_count": 184740
+      }
+    ],
+    "top_books_borrow_trend": [
+      {
+        "book_title": "The Hobbit",
+        "trend": [
+          {
+            "month": 1,
+            "borrow_count": 43936
+          },
+          {
+            "month": 2,
+            "borrow_count": 87872
+          },
+          {
+            "month": 3,
+            "borrow_count": 131808
+          },
+          {
+            "month": 4,
+            "borrow_count": 175744
+          },
+          {
+            "month": 5,
+            "borrow_count": 219680
+          }
+        ]
+      },
+      {
+        "book_title": "Harry Potter and the Prisoner of Azkaban",
+        "trend": [
+          {
+            "month": 1,
+            "borrow_count": 39387
+          },
+          {
+            "month": 2,
+            "borrow_count": 78775
+          },
+          {
+            "month": 3,
+            "borrow_count": 118163
+          },
+          {
+            "month": 4,
+            "borrow_count": 157551
+          },
+          {
+            "month": 5,
+            "borrow_count": 196937
+          }
+        ]
+      }
+    ]
+  }
+}

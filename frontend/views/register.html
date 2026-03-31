@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>图书借阅分析系统- 用户注册</title>
+    <script src="https://cdn.jsdelivr.net/npm/vue@3/dist/vue.global.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="public/css/style.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .register-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            max-width: 450px;
+            width: 100%;
+            padding: 40px;
+            animation: fadeIn 0.6s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .register-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .register-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .register-icon i {
+            font-size: 32px;
+            color: white;
+        }
+        
+        .register-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 8px;
+        }
+        
+        .register-subtitle {
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #333;
+            font-size: 14px;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 40px 12px 15px;
+            border: 2px solid #e1e5e9;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            background: #f8f9fa;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            background: white;
+        }
+        
+        .input-icon {
+            position: absolute;
+            right: 15px;
+            top: 42px;
+            color: #6c757d;
+            transition: color 0.3s ease;
+        }
+        
+        .form-control:focus + .input-icon {
+            color: #667eea;
+        }
+        
+        .password-strength {
+            margin-top: 8px;
+        }
+        
+        .progress {
+            height: 8px;
+            border-radius: 4px;
+            background: #e9ecef;
+            overflow: hidden;
+        }
+        
+        .progress-bar {
+            transition: width 0.3s ease;
+        }
+        
+        .password-strength-text {
+            font-size: 12px;
+            color: #666;
+            margin-top: 6px;
+        }
+        
+        .register-error {
+            background: rgba(255, 76, 76, 0.1);
+            border-left: 4px solid #ff4c4c;
+            padding: 12px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            animation: shake 0.5s ease-in-out;
+        }
+        
+        .register-success {
+            background: rgba(76, 175, 80, 0.1);
+            border-left: 4px solid #4caf50;
+            padding: 12px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            animation: fadeIn 0.5s ease-out;
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+        
+        .btn-register {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-register:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+        
+        .btn-register:active {
+            transform: translateY(0);
+        }
+        
+        .login-link {
+            margin-top: 25px;
+            text-align: center;
+            font-size: 14px;
+        }
+        
+        .login-link a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        
+        .login-link a:hover {
+            color: #764ba2;
+            text-decoration: underline;
+        }
+        
+        .register-footer {
+            margin-top: 30px;
+            text-align: center;
+            font-size: 30px;
+            color: #999;
+        }
+        
+        @media (max-width: 576px) {
+            .register-container {
+                padding: 30px 20px;
+            }
+            
+            .register-title {
+                font-size: 20px;
+            }
+            
+            .register-icon {
+                width: 60px;
+                height: 60px;
+            }
+            
+            .register-icon i {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <div class="register-container">
+            <div class="register-header">
+                <div class="register-icon">
+                    <i class="bi bi-person-plus"></i>
+                </div>
+                <h2 class="register-title">图书借阅分析系统</h2>
+                <p class="register-subtitle">创建新账户</p>
+            </div>
+            
+            <form @submit.prevent="handleRegister">
+                <div class="form-group">
+                    <label for="username" class="form-label">用户名</label>
+                    <input type="text" class="form-control" id="username" v-model="registerForm.username" required>
+                    <div class="input-icon">
+                        <i class="bi bi-person"></i>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email" class="form-label">邮箱</label>
+                    <input type="email" class="form-control" id="email" v-model="registerForm.email" required>
+                    <div class="input-icon">
+                        <i class="bi bi-envelope"></i>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password" class="form-label">密码</label>
+                    <input type="password" class="form-control" id="password" v-model="registerForm.password" @input="checkPasswordStrength" required>
+                    <div class="input-icon">
+                        <i class="bi bi-lock"></i>
+                    </div>
+                    <div class="password-strength">
+                        <div class="progress">
+                            <div class="progress-bar" :class="passwordStrengthClass" :style="{width: passwordStrengthWidth + '%'}"></div>
+                        </div>
+                        <div class="password-strength-text">{{ passwordStrengthText }}</div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="confirmPassword" class="form-label">确认密码</label>
+                    <input type="password" class="form-control" id="confirmPassword" v-model="registerForm.confirmPassword" required>
+                    <div class="input-icon">
+                        <i class="bi bi-lock-fill"></i>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone" class="form-label">手机号码（选填）</label>
+                    <input type="tel" class="form-control" id="phone" v-model="registerForm.phone">
+                    <div class="input-icon">
+                        <i class="bi bi-phone"></i>
+                    </div>
+                </div>
+                
+                <div class="register-error" v-if="registerError">{{ registerError }}</div>
+                <div class="register-success" v-if="registerSuccess">{{ registerSuccess }}</div>
+                
+                <button type="submit" class="btn-register">注册</button>
+            </form>
+            
+            <div class="login-link">
+                <p>已有账号？<a href="login.html">立即登录</a></p>
+            </div>
+            
+            <div class="register-footer">
+                <p>&copy; 2026 图书借阅分析系统</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const { createApp } = Vue
+
+        createApp({
+            data() {
+                return {
+                    registerForm: {
+                        username: '',
+                        email: '',
+                        password: '',
+                        confirmPassword: '',
+                        phone: ''
+                    },
+                    registerError: '',
+                    registerSuccess: '',
+                    apiBaseUrl: 'http://localhost:8000/api',
+                    passwordStrengthClass: 'bg-danger',
+                    passwordStrengthWidth: 0,
+                    passwordStrengthText: '请输入密码'
+                }
+            },
+            methods: {
+                checkPasswordStrength() {
+                    const password = this.registerForm.password
+                    let strength = 0
+                    
+                    // 长度检查
+                    if (password.length >= 8) strength += 25
+                    if (password.length >= 12) strength += 10
+                    
+                    // 包含大写字母
+                    if (/[A-Z]/.test(password)) strength += 20
+                    
+                    // 包含小写字母
+                    if (/[a-z]/.test(password)) strength += 20
+                    
+                    // 包含数字
+                    if (/[0-9]/.test(password)) strength += 20
+                    
+                    // 包含特殊字符
+                    if (/[^A-Za-z0-9]/.test(password)) strength += 5
+                    
+                    // 更新强度指示器
+                    this.passwordStrengthWidth = Math.min(strength, 100)
+                    
+                    if (strength < 30) {
+                        this.passwordStrengthClass = 'bg-danger'
+                        this.passwordStrengthText = '密码强度：弱'
+                    } else if (strength < 70) {
+                        this.passwordStrengthClass = 'bg-warning'
+                        this.passwordStrengthText = '密码强度：中'
+                    } else {
+                        this.passwordStrengthClass = 'bg-success'
+                        this.passwordStrengthText = '密码强度：强'
+                    }
+                },
+                handleRegister() {
+                    this.registerError = ''
+                    this.registerSuccess = ''
+                    
+                    // 表单验证
+                    if (!this.registerForm.username || !this.registerForm.email || !this.registerForm.password || !this.registerForm.confirmPassword) {
+                        this.registerError = '请填写所有必填字段'
+                        return
+                    }
+                    
+                    if (this.registerForm.password !== this.registerForm.confirmPassword) {
+                        this.registerError = '两次输入的密码不一致'
+                        return
+                    }
+                    
+                    if (this.registerForm.password.length < 8) {
+                        this.registerError = '密码长度至少为8位'
+                        return
+                    }
+                    
+                    // 验证手机号码格式（如果提供）
+                    if (this.registerForm.phone) {
+                        const phonePattern = /^1[3-9]\d{9}$/
+                        if (!phonePattern.test(this.registerForm.phone)) {
+                            this.registerError = '手机号码格式不正确'
+                            return
+                        }
+                    }
+                    
+                    // 发送注册请求
+                    axios.post('http://localhost:5000/api/auth/register', {
+                        username: this.registerForm.username,
+                        email: this.registerForm.email,
+                        password: this.registerForm.password,
+                        phone: this.registerForm.phone
+                    })
+                    .then(response => {
+                        if (response.status === 201) {
+                            this.registerSuccess = '注册成功！请登录'
+                            // 3秒后跳转到登录页面
+                            setTimeout(() => {
+                                window.location.href = 'login.html'
+                            }, 3000)
+                        } else {
+                            this.registerError = response.data.message || '注册失败'
+                        }
+                    })
+                    .catch(error => {
+                        console.error('注册失败:', error)
+                        this.registerError = error.response?.data?.message || '注册失败，请稍后重试'
+                    })
+                }
+            }
+        }).mount('#app')
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

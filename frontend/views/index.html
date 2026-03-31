@@ -1,0 +1,1400 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>图书借阅分析系统</title>
+    <script src="https://cdn.jsdelivr.net/npm/vue@3/dist/vue.global.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="public/css/style.css">
+    <script>
+        // 检查ECharts是否加载成功
+        window.onload = function() {
+            if (typeof echarts === 'undefined') {
+                console.error('ECharts库加载失败');
+                // 尝试使用备用CDN加载ECharts
+                var script = document.createElement('script');
+                script.src = 'https://cdnjs.cloudflare.com/ajax/libs/echarts/5.4.3/echarts.min.js';
+                script.onload = function() {
+                    console.log('ECharts备用CDN加载成功');
+                };
+                script.onerror = function() {
+                    console.error('ECharts备用CDN加载失败');
+                };
+                document.head.appendChild(script);
+            } else {
+                console.log('ECharts库加载成功');
+            }
+        };
+    </script>
+</head>
+<body>
+    <div id="app">
+        <!-- 顶部横向导航栏 -->
+        <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="#">图书借阅分析系统</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link" :class="{ active: activeTab === 'home' }" href="#" @click="activeTab = 'home'">首页</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" :class="{ active: activeTab === 'books' }" href="#" @click="activeTab = 'books'">图书资源</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" :class="{ active: activeTab === 'search' }" href="#" @click="activeTab = 'search'">图书检索</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" :class="{ active: activeTab === 'personal' }" href="#" @click="activeTab = 'personal'">个人中心</a>
+                        </li>
+                        <li class="nav-item dropdown" v-if="user && user.role === 'admin'">
+                            <a class="nav-link dropdown-toggle" href="#" id="adminDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                管理后台
+                            </a>
+                            <ul class="dropdown-menu" aria-labelledby="adminDropdown">
+                                <li>
+                                    <a class="dropdown-item" href="#" @click="activeTab = 'dashboard'">仪表盘</a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" href="#" @click="activeTab = 'user-management'">用户管理</a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" href="#" @click="activeTab = 'book-management'">图书信息管理</a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" href="#" @click="activeTab = 'borrow-management'">借阅数据管理</a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" href="#" @click="activeTab = 'system-config'">系统配置管理</a>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <div class="d-flex align-items-center">
+                        <div v-if="user" class="me-3">
+                            <span class="me-2">{{ user.username }}</span>
+                            <button class="btn btn-outline-danger btn-sm ms-2" @click="logout">登出</button>
+                        </div>
+                        <div v-else>
+                            <button class="btn btn-primary me-2" @click="login">登录</button>
+                            <button class="btn btn-outline-primary" @click="register">注册</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- 主内容区域 -->
+        <div class="container-fluid p-4">
+            <!-- 首页 -->
+            <div v-if="activeTab === 'home'">
+                <h2>欢迎来到图书借阅分析系统</h2>
+                
+                <!-- 数据分析大屏 -->
+                <div class="mb-6 bg-white rounded-lg shadow-sm p-4">
+                    <h3 class="mb-4">数据分析大屏</h3>
+                    
+                    <!-- 数据统计卡片 -->
+                    <div class="row mb-4">
+                        <div class="col-md-3 col-sm-6 mb-3">
+                            <div class="card border-0 bg-light rounded-lg shadow-sm p-3">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <p class="text-sm text-muted">总图书数量</p>
+                                        <h4 class="font-bold">10,245</h4>
+                                    </div>
+                                    <div class="bg-primary rounded-full p-2">
+                                        <i class="bi bi-book text-white"></i>
+                                    </div>
+                                </div>
+                                <div class="mt-2 text-sm">
+                                    <span class="text-success"><i class="bi bi-arrow-up"></i> +234</span> 较上月
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-sm-6 mb-3">
+                            <div class="card border-0 bg-light rounded-lg shadow-sm p-3">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <p class="text-sm text-muted">总借阅次数</p>
+                                        <h4 class="font-bold">44,955</h4>
+                                    </div>
+                                    <div class="bg-success rounded-full p-2">
+                                        <i class="bi bi-bar-chart text-white"></i>
+                                    </div>
+                                </div>
+                                <div class="mt-2 text-sm">
+                                    <span class="text-success"><i class="bi bi-arrow-up"></i> +1,245</span> 较上月
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-sm-6 mb-3">
+                            <div class="card border-0 bg-light rounded-lg shadow-sm p-3">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <p class="text-sm text-muted">总用户数</p>
+                                        <h4 class="font-bold">5,210</h4>
+                                    </div>
+                                    <div class="bg-warning rounded-full p-2">
+                                        <i class="bi bi-people text-white"></i>
+                                    </div>
+                                </div>
+                                <div class="mt-2 text-sm">
+                                    <span class="text-success"><i class="bi bi-arrow-up"></i> +42</span> 较上月
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-sm-6 mb-3">
+                            <div class="card border-0 bg-light rounded-lg shadow-sm p-3">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <p class="text-sm text-muted">逾期图书</p>
+                                        <h4 class="font-bold">127</h4>
+                                    </div>
+                                    <div class="bg-danger rounded-full p-2">
+                                        <i class="bi bi-exclamation-triangle text-white"></i>
+                                    </div>
+                                </div>
+                                <div class="mt-2 text-sm">
+                                    <span class="text-danger"><i class="bi bi-arrow-up"></i> +15</span> 较上月
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+
+                    
+                    <!-- 其他图表 -->
+                    <div class="row mb-4">
+                        <!-- 左侧图表 -->
+                        <div class="col-md-6 mb-4">
+                            <!-- TOP5 热门图书类别 -->
+                            <div class="card border-0 rounded-lg shadow-sm p-3 h-100">
+                                <h4 class="card-title mb-3">TOP5 热门图书类别</h4>
+                                <div id="topCategoriesChart" style="width: 100%; height: 250px;"></div>
+                            </div>
+                        </div>
+                        <!-- 右侧图表 -->
+                        <div class="col-md-6 mb-4">
+                            <!-- 周借阅高峰分析 -->
+                            <div class="card border-0 rounded-lg shadow-sm p-3 h-100">
+                                <h4 class="card-title mb-3">周借阅高峰分析</h4>
+                                <div id="weeklyPeakChart" style="width: 100%; height: 250px;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <!-- 左侧图表 -->
+                        <div class="col-md-6 mb-4">
+                            <!-- 上个月和这个月图书借阅对比 -->
+                            <div class="card border-0 rounded-lg shadow-sm p-3 h-100">
+                                <h4 class="card-title mb-3">月度借阅对比</h4>
+                                <div id="monthlyComparisonChart" style="width: 100%; height: 250px;"></div>
+                            </div>
+                        </div>
+                        <!-- 右侧图表 -->
+                        <div class="col-md-6 mb-4">
+                            <!-- TOP10 热门书籍 -->
+                            <div class="card border-0 rounded-lg shadow-sm p-3 h-100">
+                                <h4 class="card-title mb-3">TOP10 热门书籍</h4>
+                                <div id="topBooksChart" style="width: 100%; height: 250px;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mb-4">
+                    <h3>猜你喜欢</h3>
+                    <div class="row">
+                        <div class="col-md-3 mb-3" v-for="book in recommendations" :key="book.id">
+                            <div class="card">
+                                <img :src="book.cover_image" class="card-img-top" alt="{{ book.title }}" style="height: 200px; object-fit: cover;">
+                                <div class="card-body">
+                                    <h5 class="card-title">{{ book.title }}</h5>
+                                    <p class="card-text">{{ book.author }}</p>
+                                    <p class="card-text">评分: {{ book.average_rating }}</p>
+                                    <button class="btn btn-primary" @click="viewBook(book.id)">查看详情</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mb-4">
+                    <h3>热门图书</h3>
+                    <div class="row">
+                        <div class="col-md-3 mb-3" v-for="book in hotBooks" :key="book.id">
+                            <div class="card">
+                                <img :src="book.cover_image" class="card-img-top" alt="{{ book.title }}" style="height: 200px; object-fit: cover;">
+                                <div class="card-body">
+                                    <h5 class="card-title">{{ book.title }}</h5>
+                                    <p class="card-text">{{ book.author }}</p>
+                                    <p class="card-text">借阅次数: {{ book.borrow_count }}</p>
+                                    <button class="btn btn-primary" @click="viewBook(book.id)">查看详情</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 图书详情 -->
+            <div v-if="activeTab === 'book-detail'">
+                <h2>图书详情</h2>
+                <div v-if="selectedBook" class="card mb-4">
+                    <div class="row no-gutters">
+                        <div class="col-md-4">
+                            <img :src="selectedBook.cover_image" class="card-img" alt="{{ selectedBook.title }}" style="height: 400px; object-fit: cover;">
+                        </div>
+                        <div class="col-md-8">
+                            <div class="card-body">
+                                <h3 class="card-title">{{ selectedBook.title }}</h3>
+                                
+                                <!-- 基础信息 -->
+                                <div class="mb-4">
+                                    <h4>基础信息</h4>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <p class="card-text"><strong>作者:</strong> {{ selectedBook.author }}</p>
+                                            <p class="card-text"><strong>出版社:</strong> {{ selectedBook.publisher }}</p>
+                                            <p class="card-text"><strong>分类:</strong> {{ selectedBook.category.name || selectedBook.category }}</p>
+                                            <p class="card-text"><strong>出版日期:</strong> {{ selectedBook.publish_date }}</p>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <p class="card-text"><strong>ISBN:</strong> {{ selectedBook.isbn }}</p>
+                                            <p class="card-text"><strong>馆藏数量:</strong> {{ selectedBook.collection_count }}本</p>
+                                            <p class="card-text"><strong>评分:</strong> {{ selectedBook.average_rating }}</p>
+                                            <p class="card-text">
+                                                <strong>借阅状态:</strong> 
+                                                <span class="badge" :class="{
+                                                    'bg-success': selectedBook.status === '可借',
+                                                    'bg-warning': selectedBook.status === '在借',
+                                                    'bg-danger': selectedBook.status === '缺货'
+                                                }">{{ selectedBook.status }}</span>
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- 借阅数据 -->
+                                <div class="mb-4">
+                                    <h4>借阅数据</h4>
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            <div class="card text-center">
+                                                <div class="card-body">
+                                                    <h5 class="card-title">总借阅量</h5>
+                                                    <p class="card-text">{{ selectedBook.borrow_count }}次</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="card text-center">
+                                                <div class="card-body">
+                                                    <h5 class="card-title">本月借阅量</h5>
+                                                    <p class="card-text">{{ selectedBook.monthly_borrow }}次</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="card text-center">
+                                                <div class="card-body">
+                                                    <h5 class="card-title">平均借阅时长</h5>
+                                                    <p class="card-text">{{ selectedBook.avg_borrow_days }}天</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- 图书描述 -->
+                                <div class="mb-4">
+                                    <h4>内容简介</h4>
+                                    <p class="card-text">{{ selectedBook.description }}</p>
+                                </div>
+                                
+                                <div class="mt-4">
+                                    <button class="btn btn-primary mr-2" @click="borrowBook(selectedBook.id)">立即借阅</button>
+                                    <button class="btn btn-secondary" @click="activeTab = 'home'">返回</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 评论和评分 -->
+                <div v-if="selectedBook" class="mt-6">
+                    <h3>用户评论</h3>
+                    
+                    <!-- 评分统计 -->
+                    <div class="mb-4">
+                        <div class="d-flex align-items-center">
+                            <h4 class="me-3">{{ getBookAverageRating(selectedBook.id) }}</h4>
+                            <div class="text-warning">
+                                <span v-for="i in 5" :key="i" class="bi" :class="i <= getBookAverageRating(selectedBook.id) ? 'bi-star-fill' : 'bi-star'">
+                                </span>
+                            </div>
+                            <span class="ms-2">({{ getBookComments(selectedBook.id).length }}条评论)</span>
+                        </div>
+                    </div>
+                    
+                    <!-- 发表评论 -->
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h5>发表评论</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <label class="form-label">评分</label>
+                                <div class="d-flex">
+                                    <button type="button" class="btn btn-link text-warning" v-for="i in 5" :key="i" @click="bookRating = i">
+                                        <span v-if="i <= bookRating">★</span>
+                                        <span v-else>☆</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">评论内容</label>
+                                <textarea class="form-control" v-model="newComment" rows="3" placeholder="请输入您的评论..."></textarea>
+                            </div>
+                            <button class="btn btn-primary" @click="addComment(selectedBook.id)">发表评论</button>
+                        </div>
+                    </div>
+                    
+                    <!-- 评论列表 -->
+                    <div v-if="getBookComments(selectedBook.id).length > 0">
+                        <div class="card mb-3" v-for="comment in getBookComments(selectedBook.id)" :key="comment.id">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div>
+                                        <h6 class="card-subtitle mb-2 text-muted">{{ comment.username }}</h6>
+                                        <div class="text-warning mb-2">
+                                            <span v-for="i in 5" :key="i">
+                                                {{ i <= comment.rating ? '★' : '☆' }}
+                                            </span>
+                                        </div>
+                                        <p class="card-text">{{ comment.content }}</p>
+                                        <p class="card-text text-muted"><small>{{ comment.createdAt }}</small></p>
+                                    </div>
+                                </div>
+                                
+                                <!-- 回复列表 -->
+                                <div v-if="comment.replies && comment.replies.length > 0" class="mt-3 ms-4 border-top pt-3">
+                                    <div v-for="reply in comment.replies" :key="reply.id" class="mb-2">
+                                        <p class="card-text"><small><strong>{{ reply.username }}:</strong> {{ reply.content }}</small></p>
+                                        <p class="card-text text-muted"><small>{{ reply.createdAt }}</small></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 无评论提示 -->
+                    <div v-else class="alert alert-info">
+                        暂无评论，快来发表第一条评论吧！
+                    </div>
+                </div>
+                
+                <!-- 相关推荐 -->
+                <div v-if="selectedBook" class="mt-6">
+                    <h3>同类别热门图书</h3>
+                    <div class="row">
+                        <div class="col-md-3 mb-3" v-for="book in books.filter(b => b.category === (selectedBook.category.name || selectedBook.category) && b.id !== selectedBook.id).slice(0, 4)" :key="book.id">
+                            <div class="card">
+                                <img :src="book.cover_image" class="card-img-top" alt="{{ book.title }}" style="height: 200px; object-fit: cover;">
+                                <div class="card-body">
+                                    <h5 class="card-title">{{ book.title }}</h5>
+                                    <p class="card-text">{{ book.author }}</p>
+                                    <p class="card-text">评分: {{ getBookAverageRating(book.id) }}</p>
+                                    <p class="card-text">借阅次数: {{ book.borrow_count }}次</p>
+                                    <button class="btn btn-primary" @click="viewBook(book.id)">查看详情</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div v-else class="alert alert-info">加载图书详情中...</div>
+            </div>
+            
+            <!-- 角色分配模态框 -->
+            <div class="modal fade" id="assignRoleModal" tabindex="-1" aria-labelledby="assignRoleModalLabel" aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="assignRoleModalLabel">分配角色</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <form @submit.prevent="saveUserRole">
+                                <div class="mb-3">
+                                    <label for="userId" class="form-label">用户</label>
+                                    <input type="text" class="form-control" id="userId" :value="selectedUser?.username || ''" disabled>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="userRole" class="form-label">角色</label>
+                                    <select class="form-select" id="userRole" v-model="selectedUserRole" required>
+                                        <option value="">请选择角色</option>
+                                        <option v-for="role in roles" :key="role.id" :value="role.id">
+                                            {{ role.name }}
+                                        </option>
+                                    </select>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                                    <button type="submit" class="btn btn-primary" data-bs-dismiss="modal">保存</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 编辑用户模态框 -->
+            <div class="modal fade" id="editUserModal" tabindex="-1" aria-labelledby="editUserModalLabel" aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="editUserModalLabel">编辑用户</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <form @submit.prevent="saveUserEdit">
+                                <div class="mb-3">
+                                    <label for="editUsername" class="form-label">用户名</label>
+                                    <input type="text" class="form-control" id="editUsername" v-model="editingUser.username" :disabled="editingUser.username === 'admin'">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="editEmail" class="form-label">邮箱</label>
+                                    <input type="email" class="form-control" id="editEmail" v-model="editingUser.email" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="editPhone" class="form-label">手机号</label>
+                                    <input type="tel" class="form-control" id="editPhone" v-model="editingUser.phone">
+                                </div>
+                                <div class="mb-3" v-if="editingUser.username !== 'admin'">
+                                    <label for="editRole" class="form-label">角色</label>
+                                    <select class="form-select" id="editRole" v-model="editingUser.role">
+                                        <option value="user">普通用户</option>
+                                        <option value="admin">管理员</option>
+                                    </select>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                                    <button type="submit" class="btn btn-primary" data-bs-dismiss="modal">保存</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 图书资源 -->
+            <div v-if="activeTab === 'books'">
+                <h2>图书资源</h2>
+                
+                <!-- 横向分类导航栏 -->
+                <div class="mb-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4>图书分类</h4>
+                        </div>
+                        <div class="card-body">
+                            <div class="d-flex flex-wrap gap-2">
+                                <button 
+                                    v-for="category in bookCategories" 
+                                    :key="category.id"
+                                    class="btn"
+                                    :class="{ 'btn-primary': selectedCategory === category.id, 'btn-outline-secondary': selectedCategory !== category.id }"
+                                    @click="selectCategory(category.id)"
+                                >
+                                    {{ category.name }}
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <!-- 图书展示区域 -->
+                    <div class="col-md-12">
+                        <!-- 顶部搜索栏 -->
+                        <div class="card mb-4">
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="input-group">
+                                            <select class="form-select" v-model="searchType">
+                                                <option value="title">书名</option>
+                                                <option value="author">作者</option>
+                                                <option value="isbn">ISBN</option>
+                                            </select>
+                                            <input type="text" class="form-control" v-model="searchQuery" placeholder="请输入搜索内容">
+                                            <button class="btn btn-primary" @click="filterBooks">搜索</button>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 text-right">
+                                        <div class="form-inline">
+                                            <label class="mr-2">排序方式:</label>
+                                            <select class="form-select mr-2" v-model="sortBy" @change="filterBooks">
+                                                <option value="borrow_count">按借阅量</option>
+                                                <option value="publish_date">按出版时间</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 图书列表 -->
+                        <div class="row">
+                            <div class="col-md-3 mb-3" v-for="book in filteredBooks" :key="book.id">
+                                <div class="card">
+                                    <img :src="book.cover_image" class="card-img-top" alt="{{ book.title }}" style="height: 200px; object-fit: cover;">
+                                    <div class="card-body">
+                                        <h5 class="card-title">{{ book.title }}</h5>
+                                        <p class="card-text">{{ book.author }}</p>
+                                        <p class="card-text">分类: {{ book.category }}</p>
+                                        <p class="card-text">评分: {{ book.average_rating }}</p>
+                                        <p class="card-text">借阅次数: {{ book.borrow_count }}次</p>
+                                        <button class="btn btn-primary" @click="viewBook(book.id)">查看详情</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 无结果提示 -->
+                        <div v-if="filteredBooks.length === 0" class="alert alert-info">
+                            未找到符合条件的图书
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 图书检索 -->
+            <div v-if="activeTab === 'search'">
+                <h2>图书检索</h2>
+                
+                <!-- 热门搜索词 -->
+                <div class="mb-4">
+                    <h4>热门搜索</h4>
+                    <div class="d-flex flex-wrap gap-2">
+                        <button class="btn btn-outline-primary btn-sm" v-for="keyword in hotSearchKeywords" :key="keyword" @click="searchByKeyword(keyword)">{{ keyword }}</button>
+                    </div>
+                </div>
+                
+                <!-- 搜索历史 -->
+                <div class="mb-4" v-if="searchHistory.length > 0">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <h4>搜索历史</h4>
+                        <button class="btn btn-link text-secondary" @click="clearSearchHistory">清空历史</button>
+                    </div>
+                    <div class="d-flex flex-wrap gap-2">
+                        <button class="btn btn-outline-secondary btn-sm" v-for="(keyword, index) in searchHistory" :key="index" @click="searchByKeyword(keyword)">{{ keyword }}</button>
+                    </div>
+                </div>
+                
+                <!-- 搜索栏 -->
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <div class="input-group">
+                                    <select class="form-select" v-model="searchType">
+                                        <option value="title">书名</option>
+                                        <option value="author">作者</option>
+                                        <option value="isbn">ISBN</option>
+                                        <option value="category">分类</option>
+                                        <option value="publisher">出版社</option>
+                                    </select>
+                                    <input type="text" class="form-control" v-model="searchQuery" placeholder="请输入搜索内容" @keyup.enter="searchBooks">
+                                    <button class="btn btn-primary" @click="searchBooks">搜索</button>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="input-group">
+                                    <select class="form-select" v-model="searchSortBy" @change="searchBooks">
+                                        <option value="relevance">相关度</option>
+                                        <option value="borrow_count">借阅量</option>
+                                        <option value="publish_date">出版日期</option>
+                                        <option value="average_rating">评分</option>
+                                    </select>
+                                    <button class="btn btn-outline-secondary" @click="toggleAdvancedSearch">
+                                        {{ showAdvancedSearch ? '收起高级搜索' : '高级搜索' }}
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 高级搜索选项 -->
+                        <div v-if="showAdvancedSearch" class="mt-3 border-top pt-3">
+                            <div class="row">
+                                <div class="col-md-4 mb-3">
+                                    <label class="form-label">分类</label>
+                                    <select class="form-select" v-model="advancedSearch.category">
+                                        <option value="">全部分类</option>
+                                        <option value="文学">文学</option>
+                                        <option value="儿童读物">儿童读物</option>
+                                        <option value="社会科学">社会科学</option>
+                                        <option value="科幻">科幻</option>
+                                        <option value="教育">教育</option>
+                                        <option value="历史">历史</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label class="form-label">出版年份范围</label>
+                                    <div class="input-group">
+                                        <input type="number" class="form-control" v-model="advancedSearch.yearFrom" placeholder="从">
+                                        <span class="input-group-text">至</span>
+                                        <input type="number" class="form-control" v-model="advancedSearch.yearTo" placeholder="至">
+                                    </div>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label class="form-label">评分范围</label>
+                                    <div class="input-group">
+                                        <input type="number" class="form-control" v-model="advancedSearch.ratingFrom" placeholder="从" min="0" max="5" step="0.1" @input="updateRatingFilters">
+                                        <span class="input-group-text">至</span>
+                                        <input type="number" class="form-control" v-model="advancedSearch.ratingTo" placeholder="至" min="0" max="5" step="0.1" @input="updateRatingFilters">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 搜索结果 -->
+                <div v-if="searchResults.length > 0">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h4>搜索结果 ({{ searchResults.length }})</h4>
+                        <div class="text-muted">{{ searchTime }} 秒</div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-3 mb-3" v-for="book in searchResults" :key="book.id">
+                            <div class="card h-100">
+                                <img :src="book.cover_image" class="card-img-top" alt="{{ book.title }}" style="height: 200px; object-fit: cover;">
+                                <div class="card-body">
+                                    <h5 class="card-title">{{ book.title }}</h5>
+                                    <p class="card-text text-muted">{{ book.author }}</p>
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <span class="badge bg-primary">{{ book.category?.name || book.category }}</span>
+                                        <span class="text-warning">{{ book.average_rating || '无评分' }}</span>
+                                    </div>
+                                    <p class="card-text text-sm">
+                                        <small>出版社: {{ book.publisher || '未知' }}</small><br>
+                                        <small>出版日期: {{ book.publish_date || '未知' }}</small><br>
+                                        <small>借阅次数: {{ book.borrow_count || 0 }}次</small>
+                                    </p>
+                                    <div class="mt-3">
+                                        <button class="btn btn-primary btn-sm w-100" @click="viewBook(book.id)">查看详情</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 无结果提示 -->
+                <div v-else-if="searchQuery" class="alert alert-info">
+                    未找到符合条件的图书，请尝试其他搜索词或调整搜索条件
+                </div>
+                
+                <!-- 初始状态提示 -->
+                <div v-else class="alert alert-light border">
+                    请输入搜索词或点击热门搜索词开始搜索
+                </div>
+            </div>
+
+            <!-- 个人中心 -->
+            <div v-if="activeTab === 'personal'">
+                <h2>个人中心</h2>
+                <div v-if="user">
+                    <div class="mb-4">
+                        <h3>个人资料</h3>
+                        <div v-if="!editingProfile">
+                            <p>用户名: {{ user.username }}</p>
+                            <p>邮箱: {{ user.email }}</p>
+                            <p>角色: {{ user.role === 'admin' ? '管理员' : '普通用户' }}</p>
+                            <p>注册时间: {{ user.register_date }}</p>
+                            <button class="btn btn-primary mt-2" @click="editingProfile = true">编辑资料</button>
+                        </div>
+                        <div v-else>
+                            <form @submit.prevent="saveProfile">
+                                <div class="form-group mb-3">
+                                    <label for="username">用户名</label>
+                                    <input type="text" class="form-control" id="username" v-model="editUser.username" required>
+                                </div>
+                                <div class="form-group mb-3">
+                                    <label for="email">邮箱</label>
+                                    <input type="email" class="form-control" id="email" v-model="editUser.email" required>
+                                </div>
+                                <div class="form-group mb-3">
+                                    <label for="phone">手机号</label>
+                                    <input type="tel" class="form-control" id="phone" v-model="editUser.phone">
+                                </div>
+                                <div class="form-group mb-3">
+                                    <label for="address">地址</label>
+                                    <input type="text" class="form-control" id="address" v-model="editUser.address">
+                                </div>
+                                <button type="submit" class="btn btn-primary mr-2">保存</button>
+                                <button type="button" class="btn btn-secondary" @click="cancelEdit">取消</button>
+                            </form>
+                        </div>
+                    </div>
+                    
+                    <!-- 历史登录记录 -->
+                    <div class="mb-4">
+                        <h3>历史登录记录</h3>
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>登录时间</th>
+                                    <th>登录IP</th>
+                                    <th>登录设备</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr v-for="record in loginRecords" :key="record.id">
+                                    <td>{{ record.login_time }}</td>
+                                    <td>{{ record.login_ip }}</td>
+                                    <td>{{ record.device }}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="mb-4">
+                        <h3>借阅记录管理</h3>
+                        
+                        <!-- 标签页切换 -->
+                        <ul class="nav nav-tabs mb-3">
+                            <li class="nav-item">
+                                <a class="nav-link" :class="{ active: activeBorrowTab === 'current' }" href="#" @click="activeBorrowTab = 'current'">当前借阅</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" :class="{ active: activeBorrowTab === 'history' }" href="#" @click="activeBorrowTab = 'history'">历史借阅</a>
+                            </li>
+                        </ul>
+                        
+                        <!-- 历史借阅筛选 -->
+                        <div v-if="activeBorrowTab === 'history'" class="mb-3">
+                            <div class="form-inline">
+                                <label class="mr-2">借阅时间筛选:</label>
+                                <input type="month" class="form-control mr-2" v-model="borrowFilterMonth">
+                                <button class="btn btn-primary" @click="filterBorrowRecords">筛选</button>
+                                <button class="btn btn-secondary ml-2" @click="resetBorrowFilter">重置</button>
+                            </div>
+                        </div>
+                        
+                        <!-- 当前借阅记录 -->
+                        <div v-if="activeBorrowTab === 'current'">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>书名</th>
+                                        <th>借阅日期</th>
+                                        <th>到期日期</th>
+                                        <th>状态</th>
+                                        <th>操作</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr v-for="record in currentBorrowRecords" :key="record.id" :class="{ 'table-danger': record.is_overdue }">
+                                        <td>{{ record.book?.title }}</td>
+                                        <td>{{ formatDate(record.borrow_date) }}</td>
+                                        <td>{{ formatDate(record.due_date) }}</td>
+                                        <td>{{ record.status === 'borrowed' ? '已借阅' : '逾期' }}</td>
+                                        <td>
+                                            <button class="btn btn-primary btn-sm" @click="viewBorrowDetail(record)">查看详情</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <!-- 历史借阅记录 -->
+                        <div v-else-if="activeBorrowTab === 'history'">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>书名</th>
+                                        <th>借阅日期</th>
+                                        <th>到期日期</th>
+                                        <th>归还日期</th>
+                                        <th>状态</th>
+                                        <th>操作</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr v-for="record in filteredHistoryRecords" :key="record.id">
+                                        <td>{{ record.book?.title }}</td>
+                                        <td>{{ formatDate(record.borrow_date) }}</td>
+                                        <td>{{ formatDate(record.due_date) }}</td>
+                                        <td>{{ formatDate(record.return_date) }}</td>
+                                        <td>{{ record.status === 'returned' ? '已归还' : '逾期' }}</td>
+                                        <td>
+                                            <button class="btn btn-primary btn-sm" @click="viewBorrowDetail(record)">查看详情</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <!-- 借阅记录详情模态框 -->
+                    <div class="modal fade" id="borrowDetailModal" tabindex="-1" aria-labelledby="borrowDetailModalLabel" aria-hidden="true">
+                        <div class="modal-dialog">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="borrowDetailModalLabel">借阅记录详情</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                </div>
+                                <div class="modal-body" v-if="selectedBorrowRecord">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <p><strong>书名:</strong> {{ selectedBorrowRecord.book?.title }}</p>
+                                            <p><strong>借阅日期:</strong> {{ formatDate(selectedBorrowRecord.borrow_date) }}</p>
+                                            <p><strong>到期日期:</strong> {{ formatDate(selectedBorrowRecord.due_date) }}</p>
+                                            <p><strong>归还日期:</strong> {{ selectedBorrowRecord.return_date ? formatDate(selectedBorrowRecord.return_date) : '-' }}</p>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <p><strong>续借次数:</strong> {{ selectedBorrowRecord.renew_count || 0 }}次</p>
+                                            <p><strong>是否超期:</strong> 
+                                                <span class="badge" :class="{
+                                                    'bg-danger': selectedBorrowRecord.is_overdue,
+                                                    'bg-success': !selectedBorrowRecord.is_overdue
+                                                }">{{ selectedBorrowRecord.is_overdue ? '是' : '否' }}</span>
+                                            </p>
+                                            <p><strong>状态:</strong> {{ selectedBorrowRecord.status === 'borrowed' ? '已借阅' : selectedBorrowRecord.status === 'returned' ? '已归还' : '逾期' }}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">关闭</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <h3>我的收藏</h3>
+                        <div class="row">
+                            <div class="col-md-3 mb-3" v-for="book in collections" :key="book.id">
+                                <div class="card">
+                                    <img :src="book.cover_image" class="card-img-top" alt="{{ book.title }}" style="height: 200px; object-fit: cover;">
+                                    <div class="card-body">
+                                        <h5 class="card-title">{{ book.title }}</h5>
+                                        <p class="card-text">{{ book.author }}</p>
+                                        <button class="btn btn-primary" @click="viewBook(book.id)">查看详情</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div v-else>
+                    <p>请先登录</p>
+                    <button class="btn btn-primary" @click="login">登录</button>
+                </div>
+            </div>
+
+            <!-- 管理后台 -->
+            <div v-if="activeTab === 'dashboard'">
+                <h2>管理后台</h2>
+                <div class="mb-4">
+                    <h3>数据仪表盘</h3>
+                    <div class="row">
+                        <div class="col-md-3 mb-3">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h5 class="card-title">总图书数</h5>
+                                    <p class="card-text">{{ dashboardStats.total_books }}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h5 class="card-title">总用户数</h5>
+                                    <p class="card-text">{{ dashboardStats.total_users }}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h5 class="card-title">总借阅量</h5>
+                                    <p class="card-text">{{ dashboardStats.total_borrows }}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h5 class="card-title">逾期数量</h5>
+                                    <p class="card-text">{{ dashboardStats.overdue_count }}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mb-4">
+                    <h3>借阅趋势</h3>
+                    <div id="borrowingTrends" style="width: 100%; height: 400px;"></div>
+                </div>
+                <div class="mb-4">
+                    <h3>最近借阅记录</h3>
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>用户</th>
+                                <th>书名</th>
+                                <th>借阅日期</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr v-for="record in dashboardStats.recent_borrows" :key="record.id">
+                                <td>{{ record.user__username }}</td>
+                                <td>{{ record.book__title }}</td>
+                                <td>{{ formatDate(record.borrow_date) }}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- 用户管理 -->
+            <div v-if="activeTab === 'user-management'">
+                <h2>用户管理</h2>
+                
+                <!-- 搜索和筛选 -->
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="input-group">
+                                    <input type="text" class="form-control" v-model="userSearchQuery" placeholder="搜索用户名或姓名">
+                                    <button class="btn btn-primary" @click="searchUsers">搜索</button>
+                                </div>
+                            </div>
+                            <div class="col-md-6 text-right">
+                                <div class="form-inline">
+                                    <label class="mr-2">账号状态:</label>
+                                    <select class="form-select mr-2" v-model="userStatusFilter">
+                                        <option value="">全部</option>
+                                        <option value="active">启用</option>
+                                        <option value="inactive">禁用</option>
+                                    </select>
+                                    <button class="btn btn-secondary" @click="resetUserFilter">重置</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 用户列表 -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h4>用户列表</h4>
+                    </div>
+                    <div class="card-body">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>账号</th>
+                                    <th>姓名</th>
+                                    <th>手机号</th>
+                                    <th>所属单位</th>
+                                    <th>注册时间</th>
+                                    <th>账号状态</th>
+                                    <th>角色</th>
+                                    <th>操作</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr v-for="user in filteredUsers" :key="user.id">
+                                    <td>{{ user.username }}</td>
+                                    <td>{{ user.name }}</td>
+                                    <td>{{ user.phone }}</td>
+                                    <td>{{ user.organization }}</td>
+                                    <td>{{ formatDate(user.register_date) }}</td>
+                                    <td>
+                                        <span class="badge" :class="{
+                                            'bg-success': user.status === 'active',
+                                            'bg-danger': user.status === 'inactive'
+                                        }">{{ user.status === 'active' ? '启用' : '禁用' }}</span>
+                                    </td>
+                                    <td>{{ user.role_name || '普通用户' }}</td>
+                                    <td>
+                                        <button class="btn btn-primary btn-sm mr-2" @click="editUser(user)">编辑</button>
+                                        <button class="btn btn-secondary btn-sm mr-2" @click="assignRole(user)">分配角色</button>
+                                        <button class="btn" :class="{
+                                            'btn-warning btn-sm mr-2': user.status === 'active',
+                                            'btn-success btn-sm mr-2': user.status === 'inactive'
+                                        }" @click="toggleUserStatus(user)">
+                                            {{ user.status === 'active' ? '冻结' : '解冻' }}
+                                        </button>
+                                        <button class="btn btn-info btn-sm mr-2" @click="resetUserPassword(user)">重置密码</button>
+                                        <button class="btn btn-danger btn-sm" @click="deleteInvalidUser(user.id)">删除</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 图书信息管理 -->
+            <div v-if="activeTab === 'book-management'">
+                <h2>图书信息管理</h2>
+                
+                <!-- 标签页切换 -->
+                <ul class="nav nav-tabs mb-4">
+                    <li class="nav-item">
+                        <a class="nav-link" :class="{ active: bookManagementTab === 'add' }" href="#" @click="bookManagementTab = 'add'">添加新图书</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" :class="{ active: bookManagementTab === 'list' }" href="#" @click="bookManagementTab = 'list'">图书列表</a>
+                    </li>
+                </ul>
+                
+                <!-- 添加新图书 -->
+                <div v-if="bookManagementTab === 'add'">
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h4>添加新图书</h4>
+                        </div>
+                        <div class="card-body">
+                            <form @submit.prevent="addNewBook">
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="bookTitle" class="form-label">书名</label>
+                                        <input type="text" class="form-control" id="bookTitle" v-model="newBook.title" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="bookAuthor" class="form-label">作者</label>
+                                        <input type="text" class="form-control" id="bookAuthor" v-model="newBook.author" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="bookPublisher" class="form-label">出版社</label>
+                                        <input type="text" class="form-control" id="bookPublisher" v-model="newBook.publisher" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="bookISBN" class="form-label">ISBN</label>
+                                        <input type="text" class="form-control" id="bookISBN" v-model="newBook.isbn" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="bookCategory" class="form-label">类别</label>
+                                        <select class="form-select" id="bookCategory" v-model="newBook.category" required>
+                                            <option value="">请选择类别</option>
+                                            <option value="文学">文学</option>
+                                            <option value="儿童读物">儿童读物</option>
+                                            <option value="社会科学">社会科学</option>
+                                            <option value="科幻">科幻</option>
+                                            <option value="教育">教育</option>
+                                            <option value="历史">历史</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="bookCollectionCount" class="form-label">馆藏数量</label>
+                                        <input type="number" class="form-control" id="bookCollectionCount" v-model="newBook.collection_count" min="1" required>
+                                    </div>
+                                    <div class="col-md-12 mb-3">
+                                        <label for="bookCover" class="form-label">封面图片</label>
+                                        <input type="file" class="form-control" id="bookCover" @change="handleCoverUpload">
+                                        <small class="form-text text-muted">支持JPG、PNG格式，建议尺寸200x300像素</small>
+                                    </div>
+                                    <div class="col-md-12 mb-3">
+                                        <label for="bookDescription" class="form-label">图书描述</label>
+                                        <textarea class="form-control" id="bookDescription" v-model="newBook.description" rows="4"></textarea>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-primary mr-2">添加图书</button>
+                                <button type="button" class="btn btn-secondary" @click="resetNewBookForm">重置</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 图书列表 -->
+                <div v-if="bookManagementTab === 'list'">
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h4>图书列表</h4>
+                        </div>
+                        <div class="card-body">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>书名</th>
+                                        <th>作者</th>
+                                        <th>出版社</th>
+                                        <th>ISBN</th>
+                                        <th>主类别</th>
+                                        <th>副类别</th>
+                                        <th>馆藏数量</th>
+                                        <th>操作</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr v-for="book in books" :key="book.id">
+                                        <td>{{ book.id }}</td>
+                                        <td>{{ book.title }}</td>
+                                        <td>{{ book.author }}</td>
+                                        <td>{{ book.publisher }}</td>
+                                        <td>{{ book.isbn }}</td>
+                                        <td>{{ book.category }}</td>
+                                        <td>{{ book.sub_categories ? book.sub_categories.join(', ') : '-' }}</td>
+                                        <td>{{ book.collection_count }}</td>
+                                        <td>
+                                            <button class="btn btn-primary btn-sm mr-2" @click="editBook(book)">编辑</button>
+                                            <button class="btn btn-danger btn-sm" @click="deleteBook(book.id)">删除</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                
+
+            </div>
+            
+            <!-- 借阅数据管理 -->
+            <div v-if="activeTab === 'borrow-management'">
+                <h2>借阅数据管理</h2>
+                
+                <!-- 搜索和筛选 -->
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="input-group">
+                                    <input type="text" class="form-control" v-model="borrowSearchQuery" placeholder="搜索用户名或书名">
+                                    <button class="btn btn-primary" @click="searchBorrowRecords">搜索</button>
+                                </div>
+                            </div>
+                            <div class="col-md-6 text-right">
+                                <div class="form-inline">
+                                    <label class="mr-2">状态:</label>
+                                    <select class="form-select mr-2" v-model="borrowStatusFilter">
+                                        <option value="">全部</option>
+                                        <option value="borrowed">已借阅</option>
+                                        <option value="returned">已归还</option>
+                                        <option value="overdue">逾期</option>
+                                    </select>
+                                    <button class="btn btn-secondary" @click="resetBorrowFilter">重置</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 借阅记录列表 -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h4>借阅记录列表</h4>
+                    </div>
+                    <div class="card-body">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>借阅ID</th>
+                                    <th>用户名</th>
+                                    <th>书名</th>
+                                    <th>借阅日期</th>
+                                    <th>到期日期</th>
+                                    <th>归还日期</th>
+                                    <th>状态</th>
+                                    <th>续借次数</th>
+                                    <th>操作</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr v-for="record in filteredBorrowRecords" :key="record.id">
+                                    <td><a href="#" @click="viewBorrowRecordDetail(record)" style="color: blue; text-decoration: underline;">{{ record.id }}</a></td>
+                                    <td>{{ record.user?.username || '未知用户' }}</td>
+                                    <td>{{ record.book?.title || '未知图书' }}</td>
+                                    <td>{{ formatDate(record.borrow_date) }}</td>
+                                    <td>{{ formatDate(record.due_date) }}</td>
+                                    <td>{{ record.return_date ? formatDate(record.return_date) : '-' }}</td>
+                                    <td>
+                                        <span class="badge" :class="{
+                                            'bg-primary': record.status === 'borrowed',
+                                            'bg-success': record.status === 'returned',
+                                            'bg-danger': record.status === 'overdue'
+                                        }">{{ record.status === 'borrowed' ? '已借阅' : record.status === 'returned' ? '已归还' : '逾期' }}</span>
+                                    </td>
+                                    <td>{{ record.renew_count || 0 }}次</td>
+                                    <td>
+                                        <button class="btn btn-primary btn-sm" @click="viewBorrowRecordDetail(record)">查看详情</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 系统配置管理 -->
+            <div v-if="activeTab === 'system-config'">
+                <h2>系统配置管理</h2>
+                
+                <!-- 标签页切换 -->
+                <ul class="nav nav-tabs mb-4">
+                    <li class="nav-item">
+                        <a class="nav-link" :class="{ active: systemConfigTab === 'borrow-rule' }" href="#" @click="systemConfigTab = 'borrow-rule'">借阅规则设置</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" :class="{ active: systemConfigTab === 'permission' }" href="#" @click="systemConfigTab = 'permission'">权限管理</a>
+                    </li>
+                </ul>
+                
+                <!-- 借阅规则设置 -->
+                <div v-if="systemConfigTab === 'borrow-rule'">
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h4>借阅规则设置</h4>
+                        </div>
+                        <div class="card-body">
+                            <form @submit.prevent="saveBorrowRules">
+                                <div class="row">
+                                    <div class="col-md-4 mb-3">
+                                        <label for="maxBorrowCount" class="form-label">单用户最大借阅数量</label>
+                                        <input type="number" class="form-control" id="maxBorrowCount" v-model="borrowRules.max_borrow_count" min="1" required>
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <label for="borrowDuration" class="form-label">单次借阅期限（天）</label>
+                                        <input type="number" class="form-control" id="borrowDuration" v-model="borrowRules.borrow_duration" min="1" required>
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <label for="maxRenewCount" class="form-label">续借次数</label>
+                                        <input type="number" class="form-control" id="maxRenewCount" v-model="borrowRules.max_renew_count" min="0" required>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-primary">保存设置</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 权限管理 -->
+                <div v-if="systemConfigTab === 'permission'">
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h4>权限管理</h4>
+                                </div>
+                                <div class="col-md-6 text-right">
+                                    <button class="btn btn-primary" @click="showAddRoleForm = true">添加角色</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <!-- 添加/编辑角色表单 -->
+                            <div v-if="showAddRoleForm" class="card mb-4">
+                                <div class="card-header">
+                                    <h5>{{ editingRole ? '编辑角色' : '添加新角色' }}</h5>
+                                </div>
+                                <div class="card-body">
+                                    <form @submit.prevent="saveRole">
+                                        <div class="mb-3">
+                                            <label for="roleName" class="form-label">角色名称</label>
+                                            <input type="text" class="form-control" id="roleName" v-model="currentRole.name" required>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">权限设置</label>
+                                            <div class="row">
+                                                <div class="col-md-3 mb-2" v-for="permission in permissions" :key="permission.id">
+                                                    <div class="form-check">
+                                                        <input type="checkbox" class="form-check-input" :id="'perm-' + permission.id" v-model="currentRole.permissions[permission.id]">
+                                                        <label class="form-check-label" :for="'perm-' + permission.id">{{ permission.name }}</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <button type="submit" class="btn btn-primary mr-2">保存</button>
+                                        <button type="button" class="btn btn-secondary" @click="cancelAddRole">取消</button>
+                                    </form>
+                                </div>
+                            </div>
+                            
+                            <!-- 角色列表 -->
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>角色ID</th>
+                                        <th>角色名称</th>
+                                        <th>权限数量</th>
+                                        <th>操作</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr v-for="role in roles" :key="role.id">
+                                        <td>{{ role.id }}</td>
+                                        <td>{{ role.name }}</td>
+                                        <td>{{ Object.keys(role.permissions).filter(key => role.permissions[key]).length }}</td>
+                                        <td>
+                                            <button class="btn btn-primary btn-sm mr-2" @click="editRole(role)">编辑</button>
+                                            <button class="btn btn-danger btn-sm" @click="deleteRole(role.id)">删除</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 借阅记录详情模态框 -->
+            <div class="modal fade" id="borrowRecordDetailModal" tabindex="-1" aria-labelledby="borrowRecordDetailModalLabel" aria-hidden="true">
+                <div class="modal-dialog modal-lg">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="borrowRecordDetailModalLabel">借阅记录详情</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body" v-if="selectedBorrowRecord">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h6>用户信息</h6>
+                                    <p><strong>用户名:</strong> {{ selectedBorrowRecord.user?.username || '未知用户' }}</p>
+                                    <p><strong>借阅日期:</strong> {{ formatDate(selectedBorrowRecord.borrow_date) }}</p>
+                                    <p><strong>到期日期:</strong> {{ formatDate(selectedBorrowRecord.due_date) }}</p>
+                                    <p><strong>归还日期:</strong> {{ selectedBorrowRecord.return_date ? formatDate(selectedBorrowRecord.return_date) : '-' }}</p>
+                                </div>
+                                <div class="col-md-6">
+                                    <h6>图书信息</h6>
+                                    <p><strong>书名:</strong> {{ selectedBorrowRecord.book?.title || '未知图书' }}</p>
+                                    <p><strong>作者:</strong> {{ selectedBorrowRecord.book?.author || '未知作者' }}</p>
+                                    <p><strong>续借次数:</strong> {{ selectedBorrowRecord.renew_count || 0 }}次</p>
+                                    <p><strong>是否超期:</strong> 
+                                        <span class="badge" :class="{
+                                            'bg-danger': selectedBorrowRecord.is_overdue,
+                                            'bg-success': !selectedBorrowRecord.is_overdue
+                                        }">{{ selectedBorrowRecord.is_overdue ? '是' : '否' }}</span>
+                                    </p>
+                                    <p><strong>状态:</strong> {{ selectedBorrowRecord.status === 'borrowed' ? '已借阅' : selectedBorrowRecord.status === 'returned' ? '已归还' : '逾期' }}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">关闭</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/app.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

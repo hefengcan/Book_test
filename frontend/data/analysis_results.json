@@ -1,0 +1,94 @@
+{
+  "monthly_trend": [
+    {
+      "month": 1,
+      "count": 20
+    },
+    {
+      "month": 2,
+      "count": 20
+    },
+    {
+      "month": 3,
+      "count": 20
+    },
+    {
+      "month": 4,
+      "count": 20
+    },
+    {
+      "month": 5,
+      "count": 20
+    }
+  ],
+  "popular_categories": [
+    {
+      "book_category": "文学",
+      "count": 35
+    },
+    {
+      "book_category": "科技",
+      "count": 35
+    },
+    {
+      "book_category": "历史",
+      "count": 30
+    }
+  ],
+  "average_duration": 10.94,
+  "weekly_peak": [
+    {
+      "day_of_week": 1,
+      "count": 15
+    },
+    {
+      "day_of_week": 2,
+      "count": 14
+    },
+    {
+      "day_of_week": 3,
+      "count": 14
+    },
+    {
+      "day_of_week": 4,
+      "count": 14
+    },
+    {
+      "day_of_week": 5,
+      "count": 15
+    },
+    {
+      "day_of_week": 6,
+      "count": 15
+    },
+    {
+      "day_of_week": 7,
+      "count": 13
+    }
+  ],
+  "user_type_distribution": [
+    {
+      "user_type": "学生",
+      "count": 70
+    },
+    {
+      "user_type": "教师",
+      "count": 30
+    }
+  ],
+  "total_fine": 25.0,
+  "category_avg_duration": [
+    {
+      "book_category": "历史",
+      "avg_duration": 13.133333333333333
+    },
+    {
+      "book_category": "科技",
+      "avg_duration": 12.285714285714286
+    },
+    {
+      "book_category": "文学",
+      "avg_duration": 7.714285714285714
+    }
+  ]
+}

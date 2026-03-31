@@ -1,0 +1,1542 @@
+{
+  "summary": {
+    "total_books": 10000,
+    "total_ratings": 540012351,
+    "overall_average_rating": 4.0,
+    "high_rated_books": 5334,
+    "low_rated_books": 13,
+    "high_rated_percentage": 53.34
+  },
+  "rating_distribution": [
+    {
+      "rating": 2.5,
+      "count": 1.0
+    },
+    {
+      "rating": 2.7,
+      "count": 1.0
+    },
+    {
+      "rating": 2.8,
+      "count": 6.0
+    },
+    {
+      "rating": 2.9,
+      "count": 2.0
+    },
+    {
+      "rating": 3.0,
+      "count": 9.0
+    },
+    {
+      "rating": 3.1,
+      "count": 19.0
+    },
+    {
+      "rating": 3.2,
+      "count": 42.0
+    },
+    {
+      "rating": 3.3,
+      "count": 58.0
+    },
+    {
+      "rating": 3.4,
+      "count": 127.0
+    },
+    {
+      "rating": 3.5,
+      "count": 187.0
+    },
+    {
+      "rating": 3.6,
+      "count": 399.0
+    },
+    {
+      "rating": 3.7,
+      "count": 604.0
+    },
+    {
+      "rating": 3.8,
+      "count": 1145.0
+    },
+    {
+      "rating": 3.9,
+      "count": 1253.0
+    },
+    {
+      "rating": 4.0,
+      "count": 1701.0
+    },
+    {
+      "rating": 4.1,
+      "count": 1432.0
+    },
+    {
+      "rating": 4.2,
+      "count": 1522.0
+    },
+    {
+      "rating": 4.3,
+      "count": 813.0
+    },
+    {
+      "rating": 4.4,
+      "count": 443.0
+    },
+    {
+      "rating": 4.5,
+      "count": 152.0
+    },
+    {
+      "rating": 4.6,
+      "count": 62.0
+    },
+    {
+      "rating": 4.7,
+      "count": 16.0
+    },
+    {
+      "rating": 4.8,
+      "count": 6.0
+    }
+  ],
+  "language_distribution": [
+    {
+      "language": "eng",
+      "count": 6341
+    },
+    {
+      "language": "en-US",
+      "count": 2070
+    },
+    {
+      "language": "en-GB",
+      "count": 257
+    },
+    {
+      "language": "ara",
+      "count": 64
+    },
+    {
+      "language": "en-CA",
+      "count": 58
+    },
+    {
+      "language": "fre",
+      "count": 25
+    },
+    {
+      "language": "ind",
+      "count": 21
+    },
+    {
+      "language": "spa",
+      "count": 20
+    },
+    {
+      "language": "ger",
+      "count": 13
+    },
+    {
+      "language": "jpn",
+      "count": 7
+    }
+  ],
+  "author_distribution": [
+    {
+      "author": "Stephen King",
+      "count": 60
+    },
+    {
+      "author": "Nora Roberts",
+      "count": 59
+    },
+    {
+      "author": "Dean Koontz",
+      "count": 47
+    },
+    {
+      "author": "Terry Pratchett",
+      "count": 42
+    },
+    {
+      "author": "Agatha Christie",
+      "count": 39
+    },
+    {
+      "author": "Meg Cabot",
+      "count": 37
+    },
+    {
+      "author": "James Patterson",
+      "count": 36
+    },
+    {
+      "author": "David Baldacci",
+      "count": 34
+    },
+    {
+      "author": "John Grisham",
+      "count": 33
+    },
+    {
+      "author": "J.D. Robb",
+      "count": 33
+    }
+  ],
+  "year_trend": [
+    {
+      "year": 8,
+      "count": 1.0
+    },
+    {
+      "year": 119,
+      "count": 1.0
+    },
+    {
+      "year": 180,
+      "count": 1.0
+    },
+    {
+      "year": 397,
+      "count": 1.0
+    },
+    {
+      "year": 609,
+      "count": 1.0
+    },
+    {
+      "year": 800,
+      "count": 1.0
+    },
+    {
+      "year": 975,
+      "count": 1.0
+    },
+    {
+      "year": 1120,
+      "count": 1.0
+    },
+    {
+      "year": 1273,
+      "count": 1.0
+    },
+    {
+      "year": 1308,
+      "count": 1.0
+    },
+    {
+      "year": 1320,
+      "count": 3.0
+    },
+    {
+      "year": 1353,
+      "count": 1.0
+    },
+    {
+      "year": 1380,
+      "count": 1.0
+    },
+    {
+      "year": 1390,
+      "count": 2.0
+    },
+    {
+      "year": 1418,
+      "count": 1.0
+    },
+    {
+      "year": 1485,
+      "count": 1.0
+    },
+    {
+      "year": 1513,
+      "count": 1.0
+    },
+    {
+      "year": 1516,
+      "count": 1.0
+    },
+    {
+      "year": 1519,
+      "count": 1.0
+    },
+    {
+      "year": 1532,
+      "count": 1.0
+    },
+    {
+      "year": 1550,
+      "count": 1.0
+    },
+    {
+      "year": 1554,
+      "count": 1.0
+    },
+    {
+      "year": 1563,
+      "count": 1.0
+    },
+    {
+      "year": 1589,
+      "count": 1.0
+    },
+    {
+      "year": 1590,
+      "count": 1.0
+    },
+    {
+      "year": 1591,
+      "count": 1.0
+    },
+    {
+      "year": 1592,
+      "count": 1.0
+    },
+    {
+      "year": 1593,
+      "count": 1.0
+    },
+    {
+      "year": 1594,
+      "count": 1.0
+    },
+    {
+      "year": 1595,
+      "count": 3.0
+    },
+    {
+      "year": 1596,
+      "count": 1.0
+    },
+    {
+      "year": 1597,
+      "count": 1.0
+    },
+    {
+      "year": 1598,
+      "count": 1.0
+    },
+    {
+      "year": 1599,
+      "count": 3.0
+    },
+    {
+      "year": 1600,
+      "count": 2.0
+    },
+    {
+      "year": 1601,
+      "count": 1.0
+    },
+    {
+      "year": 1603,
+      "count": 3.0
+    },
+    {
+      "year": 1604,
+      "count": 1.0
+    },
+    {
+      "year": 1605,
+      "count": 1.0
+    },
+    {
+      "year": 1606,
+      "count": 2.0
+    },
+    {
+      "year": 1611,
+      "count": 1.0
+    },
+    {
+      "year": 1623,
+      "count": 2.0
+    },
+    {
+      "year": 1637,
+      "count": 2.0
+    },
+    {
+      "year": 1641,
+      "count": 1.0
+    },
+    {
+      "year": 1645,
+      "count": 1.0
+    },
+    {
+      "year": 1651,
+      "count": 1.0
+    },
+    {
+      "year": 1664,
+      "count": 1.0
+    },
+    {
+      "year": 1666,
+      "count": 1.0
+    },
+    {
+      "year": 1667,
+      "count": 1.0
+    },
+    {
+      "year": 1677,
+      "count": 1.0
+    },
+    {
+      "year": 1678,
+      "count": 1.0
+    },
+    {
+      "year": 1689,
+      "count": 3.0
+    },
+    {
+      "year": 1691,
+      "count": 1.0
+    },
+    {
+      "year": 1719,
+      "count": 1.0
+    },
+    {
+      "year": 1722,
+      "count": 1.0
+    },
+    {
+      "year": 1726,
+      "count": 1.0
+    },
+    {
+      "year": 1729,
+      "count": 2.0
+    },
+    {
+      "year": 1748,
+      "count": 1.0
+    },
+    {
+      "year": 1749,
+      "count": 1.0
+    },
+    {
+      "year": 1759,
+      "count": 1.0
+    },
+    {
+      "year": 1762,
+      "count": 1.0
+    },
+    {
+      "year": 1764,
+      "count": 1.0
+    },
+    {
+      "year": 1767,
+      "count": 1.0
+    },
+    {
+      "year": 1774,
+      "count": 1.0
+    },
+    {
+      "year": 1776,
+      "count": 5.0
+    },
+    {
+      "year": 1781,
+      "count": 1.0
+    },
+    {
+      "year": 1782,
+      "count": 1.0
+    },
+    {
+      "year": 1785,
+      "count": 1.0
+    },
+    {
+      "year": 1787,
+      "count": 2.0
+    },
+    {
+      "year": 1789,
+      "count": 1.0
+    },
+    {
+      "year": 1791,
+      "count": 1.0
+    },
+    {
+      "year": 1796,
+      "count": 1.0
+    },
+    {
+      "year": 1798,
+      "count": 1.0
+    },
+    {
+      "year": 1807,
+      "count": 1.0
+    },
+    {
+      "year": 1808,
+      "count": 1.0
+    },
+    {
+      "year": 1811,
+      "count": 1.0
+    },
+    {
+      "year": 1812,
+      "count": 4.0
+    },
+    {
+      "year": 1813,
+      "count": 2.0
+    },
+    {
+      "year": 1814,
+      "count": 1.0
+    },
+    {
+      "year": 1815,
+      "count": 1.0
+    },
+    {
+      "year": 1817,
+      "count": 2.0
+    },
+    {
+      "year": 1818,
+      "count": 1.0
+    },
+    {
+      "year": 1819,
+      "count": 2.0
+    },
+    {
+      "year": 1820,
+      "count": 2.0
+    },
+    {
+      "year": 1825,
+      "count": 1.0
+    },
+    {
+      "year": 1826,
+      "count": 1.0
+    },
+    {
+      "year": 1830,
+      "count": 2.0
+    },
+    {
+      "year": 1831,
+      "count": 1.0
+    },
+    {
+      "year": 1832,
+      "count": 1.0
+    },
+    {
+      "year": 1833,
+      "count": 3.0
+    },
+    {
+      "year": 1834,
+      "count": 1.0
+    },
+    {
+      "year": 1835,
+      "count": 3.0
+    },
+    {
+      "year": 1836,
+      "count": 2.0
+    },
+    {
+      "year": 1837,
+      "count": 1.0
+    },
+    {
+      "year": 1838,
+      "count": 1.0
+    },
+    {
+      "year": 1839,
+      "count": 3.0
+    },
+    {
+      "year": 1840,
+      "count": 3.0
+    },
+    {
+      "year": 1841,
+      "count": 2.0
+    },
+    {
+      "year": 1842,
+      "count": 4.0
+    },
+    {
+      "year": 1843,
+      "count": 8.0
+    },
+    {
+      "year": 1844,
+      "count": 5.0
+    },
+    {
+      "year": 1845,
+      "count": 4.0
+    },
+    {
+      "year": 1846,
+      "count": 1.0
+    },
+    {
+      "year": 1847,
+      "count": 4.0
+    },
+    {
+      "year": 1848,
+      "count": 6.0
+    },
+    {
+      "year": 1849,
+      "count": 5.0
+    },
+    {
+      "year": 1850,
+      "count": 2.0
+    },
+    {
+      "year": 1851,
+      "count": 2.0
+    },
+    {
+      "year": 1852,
+      "count": 1.0
+    },
+    {
+      "year": 1853,
+      "count": 5.0
+    },
+    {
+      "year": 1854,
+      "count": 4.0
+    },
+    {
+      "year": 1855,
+      "count": 2.0
+    },
+    {
+      "year": 1856,
+      "count": 2.0
+    },
+    {
+      "year": 1857,
+      "count": 3.0
+    },
+    {
+      "year": 1859,
+      "count": 6.0
+    },
+    {
+      "year": 1860,
+      "count": 3.0
+    },
+    {
+      "year": 1861,
+      "count": 4.0
+    },
+    {
+      "year": 1862,
+      "count": 4.0
+    },
+    {
+      "year": 1863,
+      "count": 1.0
+    },
+    {
+      "year": 1864,
+      "count": 3.0
+    },
+    {
+      "year": 1865,
+      "count": 6.0
+    },
+    {
+      "year": 1866,
+      "count": 3.0
+    },
+    {
+      "year": 1867,
+      "count": 1.0
+    },
+    {
+      "year": 1868,
+      "count": 4.0
+    },
+    {
+      "year": 1869,
+      "count": 5.0
+    },
+    {
+      "year": 1871,
+      "count": 5.0
+    },
+    {
+      "year": 1872,
+      "count": 5.0
+    },
+    {
+      "year": 1874,
+      "count": 3.0
+    },
+    {
+      "year": 1876,
+      "count": 4.0
+    },
+    {
+      "year": 1877,
+      "count": 2.0
+    },
+    {
+      "year": 1878,
+      "count": 2.0
+    },
+    {
+      "year": 1879,
+      "count": 1.0
+    },
+    {
+      "year": 1880,
+      "count": 6.0
+    },
+    {
+      "year": 1881,
+      "count": 3.0
+    },
+    {
+      "year": 1882,
+      "count": 2.0
+    },
+    {
+      "year": 1883,
+      "count": 3.0
+    },
+    {
+      "year": 1884,
+      "count": 4.0
+    },
+    {
+      "year": 1885,
+      "count": 4.0
+    },
+    {
+      "year": 1886,
+      "count": 9.0
+    },
+    {
+      "year": 1887,
+      "count": 5.0
+    },
+    {
+      "year": 1888,
+      "count": 4.0
+    },
+    {
+      "year": 1889,
+      "count": 3.0
+    },
+    {
+      "year": 1890,
+      "count": 6.0
+    },
+    {
+      "year": 1891,
+      "count": 3.0
+    },
+    {
+      "year": 1892,
+      "count": 4.0
+    },
+    {
+      "year": 1893,
+      "count": 3.0
+    },
+    {
+      "year": 1894,
+      "count": 6.0
+    },
+    {
+      "year": 1895,
+      "count": 8.0
+    },
+    {
+      "year": 1896,
+      "count": 3.0
+    },
+    {
+      "year": 1897,
+      "count": 6.0
+    },
+    {
+      "year": 1898,
+      "count": 1.0
+    },
+    {
+      "year": 1899,
+      "count": 8.0
+    },
+    {
+      "year": 1900,
+      "count": 6.0
+    },
+    {
+      "year": 1901,
+      "count": 4.0
+    },
+    {
+      "year": 1902,
+      "count": 6.0
+    },
+    {
+      "year": 1903,
+      "count": 4.0
+    },
+    {
+      "year": 1904,
+      "count": 6.0
+    },
+    {
+      "year": 1905,
+      "count": 6.0
+    },
+    {
+      "year": 1906,
+      "count": 5.0
+    },
+    {
+      "year": 1907,
+      "count": 2.0
+    },
+    {
+      "year": 1908,
+      "count": 7.0
+    },
+    {
+      "year": 1909,
+      "count": 5.0
+    },
+    {
+      "year": 1910,
+      "count": 3.0
+    },
+    {
+      "year": 1911,
+      "count": 4.0
+    },
+    {
+      "year": 1912,
+      "count": 9.0
+    },
+    {
+      "year": 1913,
+      "count": 5.0
+    },
+    {
+      "year": 1914,
+      "count": 5.0
+    },
+    {
+      "year": 1915,
+      "count": 10.0
+    },
+    {
+      "year": 1916,
+      "count": 4.0
+    },
+    {
+      "year": 1917,
+      "count": 2.0
+    },
+    {
+      "year": 1918,
+      "count": 2.0
+    },
+    {
+      "year": 1919,
+      "count": 6.0
+    },
+    {
+      "year": 1920,
+      "count": 7.0
+    },
+    {
+      "year": 1921,
+      "count": 3.0
+    },
+    {
+      "year": 1922,
+      "count": 11.0
+    },
+    {
+      "year": 1923,
+      "count": 6.0
+    },
+    {
+      "year": 1924,
+      "count": 9.0
+    },
+    {
+      "year": 1925,
+      "count": 11.0
+    },
+    {
+      "year": 1926,
+      "count": 12.0
+    },
+    {
+      "year": 1927,
+      "count": 13.0
+    },
+    {
+      "year": 1928,
+      "count": 7.0
+    },
+    {
+      "year": 1929,
+      "count": 10.0
+    },
+    {
+      "year": 1930,
+      "count": 14.0
+    },
+    {
+      "year": 1931,
+      "count": 5.0
+    },
+    {
+      "year": 1932,
+      "count": 10.0
+    },
+    {
+      "year": 1933,
+      "count": 11.0
+    },
+    {
+      "year": 1934,
+      "count": 10.0
+    },
+    {
+      "year": 1935,
+      "count": 8.0
+    },
+    {
+      "year": 1936,
+      "count": 17.0
+    },
+    {
+      "year": 1937,
+      "count": 14.0
+    },
+    {
+      "year": 1938,
+      "count": 17.0
+    },
+    {
+      "year": 1939,
+      "count": 15.0
+    },
+    {
+      "year": 1940,
+      "count": 19.0
+    },
+    {
+      "year": 1941,
+      "count": 11.0
+    },
+    {
+      "year": 1942,
+      "count": 19.0
+    },
+    {
+      "year": 1943,
+      "count": 15.0
+    },
+    {
+      "year": 1944,
+      "count": 10.0
+    },
+    {
+      "year": 1945,
+      "count": 16.0
+    },
+    {
+      "year": 1946,
+      "count": 14.0
+    },
+    {
+      "year": 1947,
+      "count": 22.0
+    },
+    {
+      "year": 1948,
+      "count": 16.0
+    },
+    {
+      "year": 1949,
+      "count": 13.0
+    },
+    {
+      "year": 1950,
+      "count": 14.0
+    },
+    {
+      "year": 1951,
+      "count": 13.0
+    },
+    {
+      "year": 1952,
+      "count": 19.0
+    },
+    {
+      "year": 1953,
+      "count": 26.0
+    },
+    {
+      "year": 1954,
+      "count": 21.0
+    },
+    {
+      "year": 1955,
+      "count": 24.0
+    },
+    {
+      "year": 1956,
+      "count": 26.0
+    },
+    {
+      "year": 1957,
+      "count": 19.0
+    },
+    {
+      "year": 1958,
+      "count": 24.0
+    },
+    {
+      "year": 1959,
+      "count": 24.0
+    },
+    {
+      "year": 1960,
+      "count": 22.0
+    },
+    {
+      "year": 1961,
+      "count": 33.0
+    },
+    {
+      "year": 1962,
+      "count": 32.0
+    },
+    {
+      "year": 1963,
+      "count": 31.0
+    },
+    {
+      "year": 1964,
+      "count": 19.0
+    },
+    {
+      "year": 1965,
+      "count": 23.0
+    },
+    {
+      "year": 1966,
+      "count": 21.0
+    },
+    {
+      "year": 1967,
+      "count": 24.0
+    },
+    {
+      "year": 1968,
+      "count": 35.0
+    },
+    {
+      "year": 1969,
+      "count": 32.0
+    },
+    {
+      "year": 1970,
+      "count": 33.0
+    },
+    {
+      "year": 1971,
+      "count": 31.0
+    },
+    {
+      "year": 1972,
+      "count": 30.0
+    },
+    {
+      "year": 1973,
+      "count": 35.0
+    },
+    {
+      "year": 1974,
+      "count": 40.0
+    },
+    {
+      "year": 1975,
+      "count": 40.0
+    },
+    {
+      "year": 1976,
+      "count": 39.0
+    },
+    {
+      "year": 1977,
+      "count": 56.0
+    },
+    {
+      "year": 1978,
+      "count": 48.0
+    },
+    {
+      "year": 1979,
+      "count": 48.0
+    },
+    {
+      "year": 1980,
+      "count": 54.0
+    },
+    {
+      "year": 1981,
+      "count": 50.0
+    },
+    {
+      "year": 1982,
+      "count": 75.0
+    },
+    {
+      "year": 1983,
+      "count": 44.0
+    },
+    {
+      "year": 1984,
+      "count": 67.0
+    },
+    {
+      "year": 1985,
+      "count": 77.0
+    },
+    {
+      "year": 1986,
+      "count": 78.0
+    },
+    {
+      "year": 1987,
+      "count": 83.0
+    },
+    {
+      "year": 1988,
+      "count": 89.0
+    },
+    {
+      "year": 1989,
+      "count": 87.0
+    },
+    {
+      "year": 1990,
+      "count": 99.0
+    },
+    {
+      "year": 1991,
+      "count": 98.0
+    },
+    {
+      "year": 1992,
+      "count": 112.0
+    },
+    {
+      "year": 1993,
+      "count": 115.0
+    },
+    {
+      "year": 1994,
+      "count": 121.0
+    },
+    {
+      "year": 1995,
+      "count": 126.0
+    },
+    {
+      "year": 1996,
+      "count": 163.0
+    },
+    {
+      "year": 1997,
+      "count": 168.0
+    },
+    {
+      "year": 1998,
+      "count": 172.0
+    },
+    {
+      "year": 1999,
+      "count": 186.0
+    },
+    {
+      "year": 2000,
+      "count": 209.0
+    },
+    {
+      "year": 2001,
+      "count": 226.0
+    },
+    {
+      "year": 2002,
+      "count": 225.0
+    },
+    {
+      "year": 2003,
+      "count": 288.0
+    },
+    {
+      "year": 2004,
+      "count": 307.0
+    },
+    {
+      "year": 2005,
+      "count": 326.0
+    },
+    {
+      "year": 2006,
+      "count": 362.0
+    },
+    {
+      "year": 2007,
+      "count": 363.0
+    },
+    {
+      "year": 2008,
+      "count": 383.0
+    },
+    {
+      "year": 2009,
+      "count": 432.0
+    },
+    {
+      "year": 2010,
+      "count": 473.0
+    },
+    {
+      "year": 2011,
+      "count": 556.0
+    },
+    {
+      "year": 2012,
+      "count": 568.0
+    },
+    {
+      "year": 2013,
+      "count": 518.0
+    },
+    {
+      "year": 2014,
+      "count": 437.0
+    },
+    {
+      "year": 2015,
+      "count": 306.0
+    },
+    {
+      "year": 2016,
+      "count": 198.0
+    },
+    {
+      "year": 2017,
+      "count": 11.0
+    }
+  ],
+  "top_rated_books": [
+    {
+      "title": "The Complete Calvin and Hobbes",
+      "authors": "Bill Watterson",
+      "average_rating": 4.82,
+      "ratings_count": 28900,
+      "publication_year": 2005
+    },
+    {
+      "title": "Words of Radiance (The Stormlight Archive, #2)",
+      "authors": "Brandon Sanderson",
+      "average_rating": 4.77,
+      "ratings_count": 73572,
+      "publication_year": 2014
+    },
+    {
+      "title": "Harry Potter Boxed Set, Books 1-5 (Harry Potter, #1-5)",
+      "authors": "J.K. Rowling, Mary GrandPré",
+      "average_rating": 4.77,
+      "ratings_count": 33220,
+      "publication_year": 2003
+    },
+    {
+      "title": "Mark of the Lion Trilogy",
+      "authors": "Francine Rivers",
+      "average_rating": 4.76,
+      "ratings_count": 9081,
+      "publication_year": 1993
+    },
+    {
+      "title": "ESV Study Bible",
+      "authors": "Anonymous, Lane T. Dennis, Wayne A. Grudem",
+      "average_rating": 4.76,
+      "ratings_count": 8953,
+      "publication_year": 2002
+    },
+    {
+      "title": "It's a Magical World: A Calvin and Hobbes Collection",
+      "authors": "Bill Watterson",
+      "average_rating": 4.75,
+      "ratings_count": 22351,
+      "publication_year": 1996
+    },
+    {
+      "title": "Harry Potter Boxset (Harry Potter, #1-7)",
+      "authors": "J.K. Rowling",
+      "average_rating": 4.74,
+      "ratings_count": 190050,
+      "publication_year": 1998
+    },
+    {
+      "title": "There's Treasure Everywhere: A Calvin and Hobbes Collection",
+      "authors": "Bill Watterson",
+      "average_rating": 4.74,
+      "ratings_count": 16766,
+      "publication_year": 1996
+    },
+    {
+      "title": "Harry Potter Collection (Harry Potter, #1-6)",
+      "authors": "J.K. Rowling",
+      "average_rating": 4.73,
+      "ratings_count": 24618,
+      "publication_year": 2005
+    },
+    {
+      "title": "The Authoritative Calvin and Hobbes: A Calvin and Hobbes Treasury",
+      "authors": "Bill Watterson",
+      "average_rating": 4.73,
+      "ratings_count": 16087,
+      "publication_year": 1990
+    }
+  ],
+  "most_rated_books": [
+    {
+      "title": "The Hunger Games (The Hunger Games, #1)",
+      "authors": "Suzanne Collins",
+      "average_rating": 4.34,
+      "ratings_count": 4780653,
+      "publication_year": 2008
+    },
+    {
+      "title": "Harry Potter and the Sorcerer's Stone (Harry Potter, #1)",
+      "authors": "J.K. Rowling, Mary GrandPré",
+      "average_rating": 4.44,
+      "ratings_count": 4602479,
+      "publication_year": 1997
+    },
+    {
+      "title": "Twilight (Twilight, #1)",
+      "authors": "Stephenie Meyer",
+      "average_rating": 3.57,
+      "ratings_count": 3866839,
+      "publication_year": 2005
+    },
+    {
+      "title": "To Kill a Mockingbird",
+      "authors": "Harper Lee",
+      "average_rating": 4.25,
+      "ratings_count": 3198671,
+      "publication_year": 1960
+    },
+    {
+      "title": "The Great Gatsby",
+      "authors": "F. Scott Fitzgerald",
+      "average_rating": 3.89,
+      "ratings_count": 2683664,
+      "publication_year": 1925
+    },
+    {
+      "title": "The Fault in Our Stars",
+      "authors": "John Green",
+      "average_rating": 4.26,
+      "ratings_count": 2346404,
+      "publication_year": 2012
+    },
+    {
+      "title": "The Hobbit",
+      "authors": "J.R.R. Tolkien",
+      "average_rating": 4.25,
+      "ratings_count": 2071616,
+      "publication_year": 1937
+    },
+    {
+      "title": "The Catcher in the Rye",
+      "authors": "J.D. Salinger",
+      "average_rating": 3.79,
+      "ratings_count": 2044241,
+      "publication_year": 1951
+    },
+    {
+      "title": "Pride and Prejudice",
+      "authors": "Jane Austen",
+      "average_rating": 4.24,
+      "ratings_count": 2035490,
+      "publication_year": 1813
+    },
+    {
+      "title": "Angels & Demons  (Robert Langdon, #1)",
+      "authors": "Dan Brown",
+      "average_rating": 3.85,
+      "ratings_count": 2001311,
+      "publication_year": 2000
+    }
+  ],
+  "rating_count_relation": [
+    {
+      "rating": 2.5,
+      "avg_ratings_count": 40718.0,
+      "book_count": 1
+    },
+    {
+      "rating": 2.7,
+      "avg_ratings_count": 28299.0,
+      "book_count": 1
+    },
+    {
+      "rating": 2.8,
+      "avg_ratings_count": 13640.0,
+      "book_count": 6
+    },
+    {
+      "rating": 2.9,
+      "avg_ratings_count": 12991.5,
+      "book_count": 2
+    },
+    {
+      "rating": 3.0,
+      "avg_ratings_count": 18192.0,
+      "book_count": 9
+    },
+    {
+      "rating": 3.1,
+      "avg_ratings_count": 22711.736842105263,
+      "book_count": 19
+    },
+    {
+      "rating": 3.2,
+      "avg_ratings_count": 23423.785714285714,
+      "book_count": 42
+    },
+    {
+      "rating": 3.3,
+      "avg_ratings_count": 29542.172413793105,
+      "book_count": 58
+    },
+    {
+      "rating": 3.4,
+      "avg_ratings_count": 34748.606299212595,
+      "book_count": 127
+    },
+    {
+      "rating": 3.5,
+      "avg_ratings_count": 44369.75935828877,
+      "book_count": 187
+    },
+    {
+      "rating": 3.6,
+      "avg_ratings_count": 49744.89473684211,
+      "book_count": 399
+    },
+    {
+      "rating": 3.7,
+      "avg_ratings_count": 46556.312913907284,
+      "book_count": 604
+    },
+    {
+      "rating": 3.8,
+      "avg_ratings_count": 53725.55895196507,
+      "book_count": 1145
+    },
+    {
+      "rating": 3.9,
+      "avg_ratings_count": 48915.37190742219,
+      "book_count": 1253
+    },
+    {
+      "rating": 4.0,
+      "avg_ratings_count": 52553.22222222222,
+      "book_count": 1701
+    },
+    {
+      "rating": 4.1,
+      "avg_ratings_count": 55609.71368715084,
+      "book_count": 1432
+    },
+    {
+      "rating": 4.2,
+      "avg_ratings_count": 53435.08278580815,
+      "book_count": 1522
+    },
+    {
+      "rating": 4.3,
+      "avg_ratings_count": 63629.64575645756,
+      "book_count": 813
+    },
+    {
+      "rating": 4.4,
+      "avg_ratings_count": 70266.31828442439,
+      "book_count": 443
+    },
+    {
+      "rating": 4.5,
+      "avg_ratings_count": 96315.99342105263,
+      "book_count": 152
+    },
+    {
+      "rating": 4.6,
+      "avg_ratings_count": 72416.37096774194,
+      "book_count": 62
+    },
+    {
+      "rating": 4.7,
+      "avg_ratings_count": 33669.0,
+      "book_count": 16
+    },
+    {
+      "rating": 4.8,
+      "avg_ratings_count": 29346.166666666668,
+      "book_count": 6
+    }
+  ],
+  "analysis_dimensions": [
+    "图书评分分布",
+    "语言代码分布",
+    "作者分布",
+    "出版年份趋势",
+    "热门图书（按评分）",
+    "热门图书（按评价数）",
+    "评分与评价数的关系",
+    "平均评分统计",
+    "高评分图书占比"
+  ]
+}

@@ -1,0 +1,21 @@
+# Django核心依赖
+Django==6.0
+djangorestframework==3.15.2
+django-cors-headers==4.3.0
+
+# 数据处理依赖
+numpy==1.26.4
+pandas==2.2.1
+matplotlib==3.8.3
+
+# Spark依赖
+pyspark==3.5.1
+findspark==2.0.1
+
+# 网络爬虫依赖
+scrapy==2.11.2
+requests==2.31.0
+beautifulsoup4==4.12.3
+
+# 其他依赖
+python-dotenv==1.0.1
